@@ -1,0 +1,69 @@
+name: עדכון חודשי אתר השלג (C3S)
+
+on:
+  schedule:
+    # 14th, 17th and 20th of every month, 08:55 UTC = 10:55 Israel (winter).
+    # ECMWF publishes around the 6th, other centres around the 10th-13th;
+    # the 17th/20th runs retry anything that was still queued or missing.
+    # If the live site already shows this month complete, the run exits quietly.
+    - cron: "55 8 14,17,20 * *"
+  workflow_dispatch:
+    inputs:
+      init:
+        description: "חודש אתחול YYYY-MM (ריק = החודש הנוכחי)"
+        required: false
+        type: string
+      force:
+        description: "לעדכן גם אם האתר כבר מעודכן"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write  # for the monthly keepalive commit below
+
+concurrency:
+  group: c3s-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: התקנת תלויות
+        run: pip install -r requirements.txt
+
+      - name: הורדה, עיבוד, פרסום ואימות
+        env:
+          CDS_API_KEY: ${{ secrets.CDS_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.init }}" ]; then ARGS="$ARGS --init ${{ inputs.init }}"; fi
+          if [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
+          python scripts/update.py $ARGS
+
+      # GitHub disables scheduled workflows in public repos after 60 days
+      # without repository activity; this monthly commit prevents that.
+      - name: שמירת התזמון פעיל
+        if: always()
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > LAST_RUN.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add LAST_RUN.txt
+          git commit -m "C3S update run $(date -u +%Y-%m-%d)" || exit 0
+          git push
