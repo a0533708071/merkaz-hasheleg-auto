@@ -1,0 +1,6 @@
+cdsapi>=0.7
+xarray
+netCDF4
+numpy
+cfgrib
+eccodes
