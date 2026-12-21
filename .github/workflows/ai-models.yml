@@ -1,0 +1,26 @@
+name: עדכון מודלי AI (Aurora/Pangu/GraphCast/FourCastNet)
+on:
+  schedule:
+    - cron: "30 5,17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ai-models
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install h5py requests
+      - run: python scripts/fetch_ai_models.py
+      - name: Commit if changed
+        run: |
+          git config user.name "merkaz-hasheleg-auto"
+          git config user.email "actions@github.com"
+          git add ai-models.json
+          git diff --cached --quiet || git commit -m "AI models update $(date -u +%F_%H%M)"
+          git push
