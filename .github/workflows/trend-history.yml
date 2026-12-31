@@ -1,0 +1,36 @@
+name: היסטוריית מגמה למרכז השלג (עולה/יורד)
+
+on:
+  schedule:
+    # Every 6 hours, offset from the hour so model runs have landed.
+    - cron: "25 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trend-history
+  cancel-in-progress: false
+
+jobs:
+  trend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: חישוב אחוזי שלג ושמירת היסטוריה
+        run: python scripts/trend_history.py
+
+      - name: פרסום הקובץ לריפו
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add trend-history.json
+          git commit -m "Trend history $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          git push
