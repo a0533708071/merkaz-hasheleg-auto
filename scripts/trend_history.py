@@ -28,13 +28,98 @@ TZ = ZoneInfo("Asia/Jerusalem")
 PLACES = [
     ("ביתר עילית", 31.696, 35.116, 737),
     ("ירושלים", 31.769, 35.216, 786),
-    ("צפת", 32.965, 35.498, 900),
+    ("צפת", 32.965, 35.498, 779),
     ("חברון", 31.532, 35.099, 930),
     ("אפרת", 31.654, 35.149, 900),
     ("אריאל", 32.106, 35.178, 560),
     ("הר מירון", 32.997, 35.411, 1208),
-    ("מג'דל שמס", 33.269, 35.773, 1130),
-    ("חרמון — רכבל תחתון", 33.313, 35.778, 1600),
+    ("חרמון — אתר הסקי (רכבל תחתון)", 33.313, 35.778, 1600),
+    ("חרמון — רכבל עליון", 33.320, 35.782, 2040),
+    ("מג'דל שמס", 33.268, 35.769, 1130),
+    ("בוקעתא", 33.203, 35.778, 1080),
+    ("מסעדה", 33.232, 35.765, 950),
+    ("עין קיניה", 33.240, 35.736, 890),
+    ("נווה אטי״ב", 33.262, 35.742, 1000),
+    ("מרום גולן", 33.132, 35.775, 980),
+    ("אלוני הבשן", 33.053, 35.848, 1080),
+    ("קצרין", 32.992, 35.691, 330),
+    ("מטולה", 33.280, 35.578, 500),
+    ("קרית שמונה", 33.207, 35.571, 150),
+    ("משגב עם", 33.247, 35.554, 735),
+    ("מנרה", 33.195, 35.541, 810),
+    ("מלכיה", 33.098, 35.509, 675),
+    ("יראון", 33.074, 35.455, 670),
+    ("ברעם", 33.043, 35.415, 750),
+    ("סאסא", 33.028, 35.397, 855),
+    ("בית ג'ן", 32.965, 35.380, 920),
+    ("חורפיש", 33.018, 35.348, 650),
+    ("פקיעין", 32.977, 35.332, 555),
+    ("מעלות תרשיחא", 33.016, 35.272, 465),
+    ("כפר ורדים", 32.997, 35.275, 600),
+    ("כרמיאל", 32.915, 35.296, 300),
+    ("נוף הגליל", 32.710, 35.325, 490),
+    ("נצרת", 32.702, 35.298, 350),
+    ("ראש פינה", 32.969, 35.542, 400),
+    ("חצור הגלילית", 32.982, 35.543, 385),
+    ("טבריה", 32.795, 35.531, 0),
+    ("אלון שבות", 31.656, 35.116, 920),
+    ("קרית ארבע", 31.524, 35.114, 900),
+    ("תקוע", 31.630, 35.215, 770),
+    ("נוקדים", 31.598, 35.245, 565),
+    ("סוסיא", 31.399, 35.158, 785),
+    ("עתניאל", 31.440, 35.016, 640),
+    ("בית חגי", 31.495, 35.074, 845),
+    ("צור הדסה", 31.724, 35.093, 730),
+    ("מבשרת ציון", 31.803, 35.155, 745),
+    ("הר אדר", 31.845, 35.140, 670),
+    ("גבעת זאב", 31.858, 35.168, 710),
+    ("מעלה אדומים", 31.777, 35.298, 510),
+    ("בית אל", 31.945, 35.222, 855),
+    ("פסגות", 31.958, 35.260, 820),
+    ("כוכב השחר", 31.935, 35.340, 690),
+    ("מעלה מכמש", 31.865, 35.305, 510),
+    ("שילה", 32.055, 35.290, 705),
+    ("עלי", 32.073, 35.268, 685),
+    ("יצהר", 32.178, 35.260, 710),
+    ("הר ברכה", 32.189, 35.272, 750),
+    ("איתמר", 32.176, 35.313, 565),
+    ("אלון מורה", 32.247, 35.319, 520),
+    ("קדומים", 32.215, 35.159, 445),
+    ("קרני שומרון", 32.177, 35.098, 340),
+    ("עמנואל", 32.161, 35.145, 445),
+    ("אלקנה", 32.110, 35.032, 215),
+    ("בית אריה", 32.035, 35.049, 310),
+    ("מודיעין עילית", 31.931, 35.044, 330),
+    ("בית שמש", 31.731, 34.993, 280),
+    ("ערד", 31.259, 35.213, 610),
+    ("מצפה רמון", 30.609, 34.801, 855),
+    ("דימונה", 31.065, 35.033, 555),
+    ("ירוחם", 30.988, 34.930, 495),
+    ("באר שבע", 31.252, 34.791, 285),
+    ("מיתר", 31.327, 34.933, 390),
+    ("להבים", 31.374, 34.815, 310),
+    ("תל אביב-יפו", 32.081, 34.781, 15),
+    ("חיפה", 32.813, 34.999, 100),
+    ("נתניה", 32.329, 34.857, 25),
+    ("אשדוד", 31.804, 34.655, 25),
+    ("אשקלון", 31.668, 34.574, 50),
+    ("ראשון לציון", 31.973, 34.792, 60),
+    ("פתח תקווה", 32.087, 34.887, 60),
+    ("בני ברק", 32.083, 34.833, 40),
+    ("רמת גן", 32.068, 34.824, 50),
+    ("חולון", 32.015, 34.774, 30),
+    ("הרצליה", 32.166, 34.843, 35),
+    ("כפר סבא", 32.175, 34.907, 70),
+    ("רעננה", 32.185, 34.870, 80),
+    ("מודיעין", 31.898, 35.010, 250),
+    ("לוד", 31.951, 34.888, 60),
+    ("רמלה", 31.929, 34.865, 90),
+    ("רחובות", 31.892, 34.811, 80),
+    ("עכו", 32.927, 35.083, 15),
+    ("נהריה", 33.006, 35.098, 15),
+    ("עפולה", 32.610, 35.289, 80),
+    ("בית שאן", 32.497, 35.497, 0),
+    ("אילת", 29.558, 34.948, 15),
 ]
 
 # id, suffix, meta, minMembers — copied from ENS in site/index.html.
@@ -141,17 +226,7 @@ def count_days(j, elev, today):
     return out
 
 
-def fetch_place(lat, lon, elev):
-    params = {
-        "latitude": lat, "longitude": lon, "elevation": elev,
-        "timezone": "Asia/Jerusalem", "forecast_days": 16,
-        "temporal_resolution": "hourly_3", "hourly": ",".join(VARS),
-        "models": ",".join(m[0] for m in MODELS),
-    }
-    url = "https://ensemble-api.open-meteo.com/v1/ensemble?" + urllib.parse.urlencode(params)
-    j = get_json(url)
-    if not isinstance(j.get("hourly", {}).get("time"), list):
-        raise ValueError("bad ensemble response")
+def fetch_inits():
     inits = {}
     for mid, _suffix, meta, _min in MODELS:
         try:
@@ -160,7 +235,26 @@ def fetch_place(lat, lon, elev):
             inits[mid] = t if isinstance(t, int) and 1.6e9 < t < 4e9 else None
         except Exception:
             inits[mid] = None
-    return j, inits
+    return inits
+
+
+def fetch_chunk(chunk):
+    """One multi-location request; returns list aligned with chunk."""
+    params = {
+        "latitude": ",".join(str(c[1]) for c in chunk),
+        "longitude": ",".join(str(c[2]) for c in chunk),
+        "elevation": ",".join(str(c[3]) for c in chunk),
+        "timezone": "Asia/Jerusalem", "forecast_days": 16,
+        "temporal_resolution": "hourly_3", "hourly": ",".join(VARS),
+        "models": ",".join(m[0] for m in MODELS),
+    }
+    url = "https://ensemble-api.open-meteo.com/v1/ensemble?" + urllib.parse.urlencode(params)
+    j = get_json(url, 120)
+    if isinstance(j, dict):
+        j = [j]
+    if len(j) != len(chunk):
+        raise ValueError(f"expected {len(chunk)} locations, got {len(j)}")
+    return j
 
 
 def roll(store, inits, counted):
@@ -188,20 +282,28 @@ def main():
     places = dict(old.get("places") or {})
     today = datetime.datetime.now(TZ).date()
     ok = 0
-    for name, lat, lon, elev in PLACES:
-        key = f"{lat:.3f},{lon:.3f},{elev}"
+    inits = fetch_inits()
+    for start in range(0, len(PLACES), 8):
+        chunk = PLACES[start:start + 8]
         try:
-            j, inits = fetch_place(lat, lon, elev)
-            counted = count_days(j, elev, today)
-            if not any(counted.values()):
-                raise ValueError("no countable model")
-            store = roll(places.get(key), inits, counted)
-            places[key] = {"name": name, "lat": lat, "lon": lon, "elev": elev, **store}
-            ok += 1
-            print(name, {m: (inits[m], counted[m].get(str(today + datetime.timedelta(days=3))))
-                         for m, *_ in MODELS[:2]}, "...")
+            results = fetch_chunk(chunk)
         except Exception as e:
-            print(f"{name}: FAILED ({e}) — keeping previous entry", file=sys.stderr)
+            print(f"chunk {start}: FAILED ({e}) — keeping previous entries", file=sys.stderr)
+            continue
+        for (name, lat, lon, elev), j in zip(chunk, results):
+            key = f"{lat:.3f},{lon:.3f},{elev}"
+            try:
+                if not isinstance(j.get("hourly", {}).get("time"), list):
+                    raise ValueError("bad ensemble response")
+                counted = count_days(j, elev, today)
+                if not any(counted.values()):
+                    raise ValueError("no countable model")
+                store = roll(places.get(key), inits, counted)
+                places[key] = {"name": name, "lat": lat, "lon": lon, "elev": elev, **store}
+                ok += 1
+            except Exception as e:
+                print(f"{name}: FAILED ({e}) — keeping previous entry", file=sys.stderr)
+        print(f"chunk {start}: ok so far {ok}")
     if ok == 0:
         print("all places failed; keeping previous file", file=sys.stderr)
         return 1
